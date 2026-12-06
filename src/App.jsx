@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   contentPagesByPath,
   getContentTitle,
@@ -8,7 +8,10 @@ import {
 } from "./contentPages.js";
 
 const OLD_SITE = "https://insurance.lametayel.co.il";
-const PURCHASE_URL = "/legacy/buy/step1";
+const LEGACY_PURCHASE_URL = "/legacy/buy/step1";
+const HOSTED_PURCHASE_URL = "https://ins-wiz.lametayel.co.il/";
+const HOSTED_PURCHASE_ORIGIN = new URL(HOSTED_PURCHASE_URL).origin;
+const useHostedPurchaseWizard = import.meta.env.VITE_HOSTED_PURCHASE_WIZARD !== "false";
 const SITE_ORIGIN = "https://lametayel-main.vercel.app";
 
 function setMeta(name, content, attribute = "name") {
@@ -449,7 +452,55 @@ function NotFoundPage() {
   return <div className="content-site-page"><Header /><main className="not-found-page"><p className="eyebrow orange">404</p><h1>העמוד שחיפשת לא נמצא</h1><p>אפשר לחזור למרכז המידע או לדף הבית.</p><div><a className="primary-cta compact" href="/info">למרכז המידע</a><a href="/">לדף הבית</a></div></main><Footer /></div>;
 }
 
-function PurchasePage() {
+function HostedPurchasePage() {
+  const frameRef = useRef(null);
+  const [frameHeight, setFrameHeight] = useState(null);
+
+  function requestFrameHeight() {
+    frameRef.current?.contentWindow?.postMessage(
+      { type: "lametayel:wizard:request-height" },
+      HOSTED_PURCHASE_ORIGIN,
+    );
+  }
+
+  useEffect(() => {
+    function receiveFrameHeight(event) {
+      if (event.origin !== HOSTED_PURCHASE_ORIGIN || event.source !== frameRef.current?.contentWindow) return;
+      if (event.data?.type !== "lametayel:wizard:height") return;
+
+      const { height } = event.data;
+      if (Number.isSafeInteger(height) && height > 0 && height <= 100_000) {
+        setFrameHeight(height);
+      }
+    }
+
+    window.addEventListener("message", receiveFrameHeight);
+    requestFrameHeight();
+    return () => window.removeEventListener("message", receiveFrameHeight);
+  }, []);
+
+  return (
+    <div className="purchase-page">
+      <Header />
+      <main className="purchase-main">
+        <div className="hosted-purchase section-shell">
+          <iframe
+            ref={frameRef}
+            className="hosted-purchase-frame"
+            src={HOSTED_PURCHASE_URL}
+            title="טופס רכישת ביטוח נסיעות למטייל"
+            referrerPolicy="strict-origin-when-cross-origin"
+            style={frameHeight === null ? undefined : { height: frameHeight }}
+            onLoad={requestFrameHeight}
+          />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function LegacyPurchasePage() {
   const [loaded, setLoaded] = useState(false);
   const [cleaned, setCleaned] = useState(false);
   const [frameHeight, setFrameHeight] = useState(null);
@@ -523,7 +574,7 @@ function PurchasePage() {
         <div className={frameClass} style={frameHeight ? { height: `${frameHeight}px` } : undefined}>
           {!loaded && <div className="frame-loader">טוענים את טופס הרכישה…</div>}
           <iframe
-            src={PURCHASE_URL}
+            src={LEGACY_PURCHASE_URL}
             title="טופס רכישת ביטוח נסיעות למטייל"
             onLoad={handleFrameLoad}
             referrerPolicy="strict-origin-when-cross-origin"
@@ -538,7 +589,7 @@ function PurchasePage() {
 export function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
   if (path === "/") return <HomePage />;
-  if (path === "/buy/step1") return <PurchasePage />;
+  if (path === "/buy/step1") return useHostedPurchaseWizard ? <HostedPurchasePage /> : <LegacyPurchasePage />;
   if (path === "/info") return <InfoHubPage />;
   if (contentPagesByPath[path]) return <ContentPage path={path} page={contentPagesByPath[path]} />;
   return <NotFoundPage />;

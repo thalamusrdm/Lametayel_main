@@ -52,6 +52,14 @@
 .article-sources a{text-decoration:underline;text-underline-offset:3px}
 .article-sources a:hover{color:var(--deep)}
 
+.hosted-purchase{width:min(1180px,calc(100% - 24px));border:1px solid #dedbd4;border-radius:14px;overflow:hidden;background:#fff}
+.hosted-purchase-frame{display:block;width:100%;height:max(760px,82svh);border:0}
+
+@media(max-width:760px){
+  .hosted-purchase{width:calc(100% - 16px);border-radius:10px}
+  .hosted-purchase-frame{height:max(670px,86svh)}
+}
+
 @media(max-width:900px){
   .content-hero-inner{grid-template-columns:1fr;gap:30px}
   .content-hero-copy{max-width:760px}
