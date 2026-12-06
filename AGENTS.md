@@ -6,6 +6,7 @@ Before making substantial visual changes, use the Product Design plugin's `get-c
 
 ## Durable product decisions
 
+- Omit the standalone login button from the shared site header on desktop and mobile.
 - The legacy purchase wizard must feel like a native page inside the new site shell. Show only the legacy form content; hide its header, introductory title block, support strip, cookie banner, and footer so those elements are not duplicated.
 - The hosted React purchase wizard should expand to the height of each step so the site and form scroll together as a single page.
 - Informational content from the legacy insurance site should live on local routes inside the new site shell. Keep only transactional legacy systems as clearly labeled external or proxied destinations.

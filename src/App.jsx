@@ -7,7 +7,6 @@ import {
   pageMeta,
 } from "./contentPages.js";
 
-const OLD_SITE = "https://insurance.lametayel.co.il";
 const LEGACY_PURCHASE_URL = "/legacy/buy/step1";
 const HOSTED_PURCHASE_URL = "https://ins-wiz.lametayel.co.il/";
 const HOSTED_PURCHASE_ORIGIN = new URL(HOSTED_PURCHASE_URL).origin;
@@ -154,7 +153,6 @@ function Header() {
         <nav id="main-navigation" className={open ? "main-nav is-open" : "main-nav"}>
           {navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
         </nav>
-        <a className="login-link" href={`${OLD_SITE}/users/sign_in`}>התחברות</a>
       </div>
     </header>
   );
