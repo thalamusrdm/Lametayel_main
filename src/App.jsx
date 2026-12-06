@@ -162,12 +162,41 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="site-footer"><div className="footer-inner">
-      <img src="/brand/lametayel-logo.png" alt="למטייל ביטוח" />
-      <div className="footer-links"><a href="/buy/step1">רכישת ביטוח</a><a href="/info">מידע שימושי</a><a href="/aboutus">אודות</a><a href="/contact">צור קשר</a><a href="/rules">תקנון האתר</a><a href="/negishut">הצהרת נגישות</a></div>
-      <p>לבירורים והזמנות טלפוניות: <a href="tel:0773334566">077-3334566</a></p>
-      <small>© 2026 למטייל סוכנות לביטוח (1993) בע״מ. כל הזכויות שמורות.</small>
-    </div></footer>
+    <footer className="site-footer">
+      <div className="footer-main section-shell">
+        <div className="footer-brand">
+          <img src="/brand/lametayel-logo.png" alt="למטייל ביטוח" />
+          <p>ביטוח נסיעות שממשיך איתכם<br />גם כשאתם רחוקים מהבית.</p>
+        </div>
+
+        <nav className="footer-navigation" aria-label="ניווט בתחתית האתר">
+          <div>
+            <strong>ביטוח ושירות</strong>
+            <a href="/buy/step1">רכישת ביטוח</a>
+            <a href="/info">מידע שימושי</a>
+            <a href="/contact">צור קשר</a>
+          </div>
+          <div>
+            <strong>למטייל ביטוח</strong>
+            <a href="/aboutus">אודות</a>
+            <a href="/rules">תקנון האתר</a>
+            <a href="/negishut">הצהרת נגישות</a>
+          </div>
+        </nav>
+
+        <div className="footer-contact">
+          <span>אנחנו זמינים עבורכם</span>
+          <a className="footer-phone" href="tel:0773334566">077-3334566</a>
+          <small>לבירורים ולהזמנות טלפוניות</small>
+          <a className="footer-cta" href="/buy/step1">לרכישת ביטוח</a>
+        </div>
+      </div>
+
+      <div className="footer-bottom section-shell">
+        <small>© 2026 למטייל סוכנות לביטוח (1993) בע״מ. כל הזכויות שמורות.</small>
+        <span>יוצאים לדרך בראש שקט</span>
+      </div>
+    </footer>
   );
 }
 
