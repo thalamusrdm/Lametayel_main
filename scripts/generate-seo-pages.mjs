@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { updatedArticles } from "../src/data/updatedArticles.js";
+import { importedGuides } from "../src/data/importedGuides.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputRoot = path.join(root, "dist", "client");
@@ -14,7 +15,7 @@ const dateModified = "2026-08-24";
 const seoMeta = {
   "/blog": {
     title: "מדריכי ביטוח נסיעות לחו״ל | למטייל ביטוח",
-    description: "מדריכים עדכניים לביטוח נסיעות לחו״ל: בחירת פוליסה, ביטוח לילדים, ביטוח בהריון ותשובות לשאלות נפוצות.",
+    description: "מדריכי ביטוח נסיעות לחו״ל: בחירת פוליסה, ביטוח לילדים, הריון, הגיל השלישי, טיולים ארוכים ומצב רפואי קודם.",
     image: "/article-images/travel-planning.jpg",
   },
   "/blog/blog1": {
@@ -37,6 +38,11 @@ const seoMeta = {
     description: "שאלות ותשובות עדכניות על ביטוח נסיעות: רופא בחו״ל, Air Doctor, מזוודה, מוקד חירום, מצב רפואי קודם והארכת הפוליסה.",
     image: "/article-images/travel-planning.jpg",
   },
+  ...Object.fromEntries(importedGuides.map(({ route, meta }) => [route, {
+    title: meta.seoTitle,
+    description: meta.seoDescription,
+    image: meta.image,
+  }])),
 };
 
 const escapeHtml = (value = "") => value
@@ -92,8 +98,8 @@ function buildSchema(page, meta, route) {
       headline: page.title,
       description: meta.description,
       image: [`${siteOrigin}${meta.image}`],
-      datePublished: dateModified,
-      dateModified,
+      datePublished: page.meta?.datePublished || dateModified,
+      dateModified: page.meta?.dateModified || dateModified,
       inLanguage: "he-IL",
       mainEntityOfPage: canonical,
       author: { "@type": "Organization", name: "צוות התוכן של למטייל ביטוח", url: `${siteOrigin}/aboutus` },

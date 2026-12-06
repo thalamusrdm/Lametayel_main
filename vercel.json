@@ -56,6 +56,18 @@
       "destination": "/seo/blog/blog5.html"
     },
     {
+      "source": "/blog/senior-travel-insurance",
+      "destination": "/seo/blog/senior-travel-insurance.html"
+    },
+    {
+      "source": "/blog/long-trip-travel-insurance",
+      "destination": "/seo/blog/long-trip-travel-insurance.html"
+    },
+    {
+      "source": "/blog/travel-insurance-pre-existing-condition",
+      "destination": "/seo/blog/travel-insurance-pre-existing-condition.html"
+    },
+    {
       "source": "/assets/:path*",
       "destination": "/api/legacy?path=assets/:path*"
     },

@@ -1,3 +1,5 @@
+import { importedGuides } from "./importedGuides.js";
+
 const HAREL_FIRST_CLASS = "https://www.harel-group.co.il/insurance/travel/policies/first-class";
 const HAREL_FAQ = "https://www.harel-group.co.il/insurance/travel/information/faq";
 const TRAVEL_ADVISORIES = "https://www.gov.il/he/departments/dynamiccollectors/travel_warnings";
@@ -9,6 +11,7 @@ const officialSources = [
 ];
 
 export const updatedArticles = {
+  ...Object.fromEntries(importedGuides.map((guide) => [guide.route, guide])),
   "/blog": {
     route: "/blog",
     title: "מדריכי ביטוח נסיעות לחו״ל",
@@ -24,6 +27,10 @@ export const updatedArticles = {
       { type: "paragraph", text: "גם ילד צריך להיות רשום כמבוטח. חשוב לדווח על מצב רפואי קודם ולבדוק כיסוי שמתאים לפעילויות ולציוד של המשפחה.", links: [{ href: "/blog/blog2", text: "למדריך ביטוח נסיעות לילדים" }] },
       { type: "heading", level: 3, text: "ביטוח נסיעות בהריון" },
       { type: "paragraph", text: "הרחבת הריון נרכשת בנפרד וכפופה לגיל, לשבוע ההריון, לחיתום ולתנאי הפוליסה. במוצר First Class מצוינת אפשרות לכיסוי עד שבוע 32 ועד גיל 42.", links: [{ href: "/blog/blog3", text: "למדריך ביטוח נסיעות בהריון" }] },
+      ...importedGuides.flatMap((guide) => [
+        { type: "heading", level: 3, text: guide.title },
+        { type: "paragraph", text: guide.meta.summary, links: [{ href: guide.route, text: "לקריאת המדריך" }] },
+      ]),
       { type: "heading", level: 3, text: "שאלות נפוצות לפני הטיסה" },
       { type: "paragraph", text: "מוקד חירום, מצב רפואי קודם, מזוודה, הארכת ביטוח וטיפול רפואי בחו״ל — התשובות המרכזיות במקום אחד.", links: [{ href: "/blog/blog5", text: "לשאלות ולתשובות" }] },
     ],

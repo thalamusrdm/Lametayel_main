@@ -1,5 +1,6 @@
 import contentBatchOne from "./data/content-1.json";
 import contentBatchTwo from "./data/content-2.json";
+import { importedGuides } from "./data/importedGuides.js";
 import { updatedArticles } from "./data/updatedArticles.js";
 
 const REMOVED_ROUTES = new Set(["/blog/blog4"]);
@@ -8,10 +9,11 @@ const extractedPages = [...contentBatchOne, ...contentBatchTwo]
   .map((page) => updatedArticles[page.route] || page);
 
 export const contentPagesByPath = Object.fromEntries(
-  extractedPages.map((page) => [page.route, page]),
+  [...extractedPages, ...importedGuides].map((page) => [page.route, page]),
 );
 
 export const pageMeta = {
+  ...Object.fromEntries(importedGuides.map((guide) => [guide.route, guide.meta])),
   "/aboutus": {
     label: "אודות למטייל ביטוח",
     eyebrow: "מכירים מקרוב",
@@ -38,9 +40,9 @@ export const pageMeta = {
   "/blog": {
     label: "מדריכי ביטוח נסיעות",
     eyebrow: "מידע שימושי",
-    summary: "מדריכים מעודכנים לבחירת כיסוי, נסיעה עם ילדים, הריון ושירות בחו״ל.",
+    summary: "מדריכים לבחירת כיסוי, ילדים, הריון, הגיל השלישי, טיולים ארוכים ומצב רפואי קודם.",
     seoTitle: "מדריכי ביטוח נסיעות לחו״ל | למטייל ביטוח",
-    seoDescription: "מדריכים עדכניים לביטוח נסיעות לחו״ל: בחירת פוליסה, ביטוח לילדים, ביטוח בהריון ותשובות לשאלות נפוצות.",
+    seoDescription: "מדריכי ביטוח נסיעות לחו״ל: בחירת פוליסה, ביטוח לילדים, הריון, הגיל השלישי, טיולים ארוכים ומצב רפואי קודם.",
     image: "/article-images/travel-planning.jpg",
     imageAlt: "מפה, דרכון ומחברת לקראת תכנון נסיעה לחו״ל",
   },
@@ -199,7 +201,7 @@ export const infoSections = [
   {
     title: "מדריכים מקצועיים",
     description: "תשובות מפורטות לנושאים שמעסיקים נוסעים לפני היציאה לחו״ל.",
-    paths: ["/blog/blog1", "/blog/blog2", "/blog/blog3", "/blog/blog5"],
+    paths: ["/blog/blog1", "/blog/blog2", "/blog/blog3", "/blog/blog5", ...importedGuides.map((guide) => guide.route)],
   },
   {
     title: "שירות למבוטחים",
